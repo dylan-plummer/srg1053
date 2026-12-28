@@ -1,0 +1,6 @@
+conference1054.txt root 394 sign -1
+complement K4 784529408 local min, max, distinct 2979487 2980934 615
+switching, SRG identity and four-clique total verified
+conference1054_b.txt root 1053 sign 1
+graph K4 784551650 local min, max, distinct 2979572 2980938 611
+switching, SRG identity and four-clique total verified

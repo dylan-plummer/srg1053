@@ -1,0 +1,4 @@
+S^2 = 117 I - J: True
+srg(117,58,28,29): True
+equal to the stored graph: True ; isomorphic: True ; |Aut| = 1
+within-fibre graph (fibre 0) is srg(9,4,1,2): True

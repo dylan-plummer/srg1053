@@ -1,0 +1,8 @@
+plane: 2-(13,4,1) design; signs balanced at every point; identity (1); K_L^2 = 13 I on all 13 lines
+A: condition (2) and coverage hold; S^2 = 1053 I - J with +-1 entries: True; equals stored graph A: True
+B: condition (2) and coverage hold; S^2 = 1053 I - J with +-1 entries: True; equals stored graph B: True
+random incidence indexing 0: conference identity with +-1 entries: True
+random incidence indexing 1: conference identity with +-1 entries: True
+random incidence indexing 2: conference identity with +-1 entries: True
+random incidence indexing 3: conference identity with +-1 entries: True
+random incidence indexing 4: conference identity with +-1 entries: True

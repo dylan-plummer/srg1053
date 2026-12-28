@@ -1,0 +1,9 @@
+srg1053_526_262_263.g6
+igraph 1.0.0 automorphism group order 1
+graph K4 784427652 local min, max, distinct 2978850 2980888 658
+complement K4 784427652 local min, max, distinct 2978850 2980888 658
+srg1053_526_262_263_b.g6
+igraph 1.0.0 automorphism group order 1
+graph K4 784450494 local min, max, distinct 2978993 2980739 608
+complement K4 784450494 local min, max, distinct 2978993 2980739 608
+distinct four-clique profiles 2

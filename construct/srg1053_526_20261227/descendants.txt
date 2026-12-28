@@ -1,0 +1,12 @@
+srg1053_526_262_263.g6.plus original K4 784427652, min/max local 2978850 2980888
+profiles 1054, different totals 978, range 784427652 784557792
+cumulative profiles 1054, totals 978
+srg1053_526_262_263.g6.minus original K4 784427652, min/max local 2978850 2980888
+profiles 1054, different totals 978, range 784427652 784557792
+cumulative profiles 1054, totals 978
+srg1053_526_262_263_b.g6.plus original K4 784450494, min/max local 2978993 2980739
+profiles 1054, different totals 963, range 784450494 784552904
+cumulative profiles 2108, totals 1799
+srg1053_526_262_263_b.g6.minus original K4 784450494, min/max local 2978993 2980739
+profiles 1054, different totals 963, range 784450494 784552904
+cumulative profiles 2108, totals 1799

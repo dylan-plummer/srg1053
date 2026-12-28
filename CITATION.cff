@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these matrices, graphs or code, please cite it as below."
+title: "A conference matrix of order 1054"
+type: dataset
+authors:
+  - family-names: Plummer
+    given-names: Dylan
+    affiliation: "Case Western Reserve University School of Medicine"
+    orcid: "https://orcid.org/0000-0002-8901-5369"
+version: "0.1"
+url: "https://github.com/dylan-plummer/srg1053"
+date-released: 2026-12-27
+license: CC-BY-4.0
+keywords:
+  - conference matrix
+  - strongly regular graph
+  - conference graph
+  - regular two-graph
+  - projective plane

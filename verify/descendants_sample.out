@@ -1,0 +1,14 @@
+A: |Aut| (bliss) = 1
+  +C root 0: four-clique total 784427652 (package 784427652), match True; L(x,y) = L(y,x): True
+  +C root 983: four-clique total 784534192 (package 784534192), match True; L(x,y) = L(y,x): True
+  +C root 568: four-clique total 784538018 (package 784538018), match True; L(x,y) = L(y,x): True
+  -C root 0: four-clique total 784427652 (package 784427652), match True; L(x,y) = L(y,x): True
+  -C root 134: four-clique total 784548148 (package 784548148), match True; L(x,y) = L(y,x): True
+  -C root 522: four-clique total 784535784 (package 784535784), match True; L(x,y) = L(y,x): True
+B: |Aut| (bliss) = 1
+  +C root 0: four-clique total 784450494 (package 784450494), match True; L(x,y) = L(y,x): True
+  +C root 826: four-clique total 784542412 (package 784542412), match True; L(x,y) = L(y,x): True
+  +C root 376: four-clique total 784540042 (package 784540042), match True; L(x,y) = L(y,x): True
+  -C root 0: four-clique total 784450494 (package 784450494), match True; L(x,y) = L(y,x): True
+  -C root 147: four-clique total 784539868 (package 784539868), match True; L(x,y) = L(y,x): True
+  -C root 162: four-clique total 784538282 (package 784538282), match True; L(x,y) = L(y,x): True

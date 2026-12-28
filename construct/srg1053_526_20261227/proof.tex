@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\srg}{\operatorname{srg}}
+\newcommand{\ket}[1]{[\,#1\,]}
+\newtheorem*{thm}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE A conference graph on \(13\cdot 3^4\) vertices}\\[4pt]
+{\large A projective plane and ten signed ternary forms}
+\end{center}
+
+\begin{thm}
+There exists a strongly regular graph with parameters \((1053,526,262,263)\)
+and a symmetric conference matrix of order \(1054\).
+\end{thm}
+
+We construct a symmetric matrix \(S\) on \(\F_{13}\times V\), where
+\(V=\F_3^4\) consists of columns. We prescribe its action on characters
+so that \(S^2=1053I-J\). The key is that an \emph{odd integer} in every
+off-diagonal position then suffices. The squared row norms force every
+one of these entries to be a sign.
+
+\textbf{Thirteen ordered lines.}
+Write \(\lambda_{ij}=\chi(i-j)\) for the quadratic character of \(\F_{13}\),
+with \(\chi(0)=0\). The nonzero squares are \(1,3,4,9,10,12\).
+Take the following ordered lines, with \(a,b,c\) denoting \(10,11,12\).
+\[
+\begin{array}{ccccccc}
+\mathtt{018b}&\mathtt{062a}&\mathtt{7093}&\mathtt{50c4}&
+\mathtt{129c}&\mathtt{31a4}&\mathtt{1576}\\
+\mathtt{3285}&\mathtt{274b}&\mathtt{63bc}&\mathtt{4869}&
+\mathtt{59ba}&\mathtt{a7c8}
+\end{array}
+\]
+Give the four positions the signs \(d=(1,-1,1,-1)\).
+Each pair occurs once, and each point occurs twice with either sign.
+Writing \(d_{iL}\) for the sign at \(i\) in \(L\), the table also gives
+\[
+ \prod_{\{j,k\}\subset L\setminus\{i\}}\lambda_{jk}=-d_{iL}.
+ \tag{1}
+\]
+These finite checks use only the six squares above. They explain how to
+choose the plane. On each four-set, label a point by minus the product
+on the opposite triangle. Use four-sets with two signs of each kind to
+cover the pairs exactly once, balancing the signs at each point.
+
+\textbf{Ternary forms.}
+We need four \(10\times4\) matrices \(R_t\) over \(\F_3\), \(0\le t<4\),
+whose rows represent the 40 projective directions exactly once.
+Use a common sign vector \(s\in\{\pm1\}^{10}\), with
+\(\sum s_h=4\) over the integers. Require, for \emph{all} \(t,u\),
+\[
+ R_t\tr s=0,\qquad R_t\tr\diag(s)R_u=0\qquad\text{over }\F_3. \tag{2}
+\]
+Here is a short construction. With \(e_j\) the coordinate rows, let
+\(E(p,q)=(-p,p+q,p-q)\). List the rows of \(R_0\) in the following order.
+\[
+\begin{array}{c|lll}
++&-e_3 & E(e_2+e_3,e_4) & (-e_1+e_4+t e_3)_{t=0,1,2}\\
+-& E(e_2,e_4)&&
+\end{array}
+\]
+Take \(B=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\),
+\(M=\diag(B,B)\), and \(R_t=R_0M^t\). A triple \(E(p,q)\) has
+sum \(p\) and sum of outer products \(-q\tr q\).
+The affine triple has sum zero and sum of outer products \(-e_3\tr e_3\).
+Thus (2) holds for \(R_0\) and hence for all pairs of rotations.
+
+To check coverage, \(B\) cycles the four projective directions of \(\F_3^2\)
+and \(B^4=-I\). The row \(-e_3\) accounts for the orbit with first pair zero.
+Normalize other orbits by rotating and scaling to first pair \((-1,0)\).
+For the two \(E\) triples, first scale to \((0,1)\). The last pairs
+then range over \((u,t)\) with \(u=0,1\) and \(t\in\F_3\).
+Applying \(B^3\) gives first pair \((-1,0)\) and last coordinate \(-u\).
+The affine triple supplies the remaining three pairs with last coordinate \(1\).
+This accounts for all nine other orbits.
+
+\newpage
+\textbf{The entries.}
+At each point \(i\), assign its four incident lines the indices \(t(i,L)=0,1,2,3\)
+in order of appearance in the table. Any bijection works independently at
+each point. Write \(F_{iL}(x)=R_{t(i,L)}x\) and
+\(w(z)=\sum_{h=1}^{10}s_h\ket{z_h=0}\).
+For \(i\) preceding \(j\) on their common ordered line \(L\), set
+\[
+ S_{ix,jy}=\lambda_{ij}\left(1-\tfrac23
+ w(F_{iL}(x)-F_{jL}(y)+\one)\right),\qquad S_{jy,ix}=S_{ix,jy}.
+ \tag{3}
+\]
+Within a fibre set
+\[
+ S_{ix,iy}=-\tfrac13\sum_{L\ni i} d_{iL}\,w(F_{iL}(x-y)). \tag{4}
+\]
+The diagonal vanishes by balance. Modulo three,
+\(w(z)\equiv 4-z\tr\diag(s)z\).
+By (2) the quadratic term is \(4\) in (3) and zero in (4).
+Thus (3) is an odd integer and (4) is integral by balance.
+If \(x\ne y\), exactly \((3^3-1)/2=13\) projective directions
+annihilate \(x-y\). The numerator in (4) is therefore a sum of 13
+signs and (4) is odd as well.
+
+\textbf{The square.}
+On functions constant on each fibre, \(S\) acts as \(9\Lambda\), where
+\(\Lambda=(\lambda_{ij})\). Indeed the average of \(w\) over \(y\)
+is \(4/3\) in either formula. We have \(\Lambda\one=0\) and
+\(\Lambda^2=13I-J_{13}\). For distinct \(i,j\), the substitution
+\(t=(k-i)/(k-j)\) in the row inner product gives
+\(\sum_{t\ne1}\chi(t)=-1\). Hence \(S\one=0\) and
+\(S^2=1053I-J_{1053}\) on these functions.
+
+Put \(\omega=\exp(2\pi\mathrm i/3)\). For each line \(L\) and each row
+index \(h\), take the four functions supported on the respective fibres
+\(i\in L\), with values \(\omega^{(F_{iL}(x))_h}\). These spaces and
+their conjugates give all \(13\cdot10\cdot4\cdot2=1040\) nonconstant
+character vectors, by projective coverage. From
+\(3\ket{t=0}=1+\omega^t+\omega^{-t}\) and character orthogonality,
+the matrix on this four-space is \(-9s_hK_L\). The diagonal of \(K_L\)
+is \(d\), and its entries above the diagonal are
+\(2\lambda_{ij}\omega\), with conjugates below. Indeed, the matching
+character contributes a factor \(81\), multiplying \(-s_hd_{iL}/9\)
+in (4) or \(-2s_h\lambda_{ij}\omega/9\) in (3). All other characters
+sum to zero.
+
+Conjugate \(K_L\) by the diagonal signs that remove the three
+\(\lambda\)'s in the first row. By (1) the resulting matrix is
+\[
+ K=\begin{pmatrix}
+ 1 &2\omega &2\omega &2\omega\\
+ 2\bar\omega &-1 &2\omega &-2\omega\\
+ 2\bar\omega &2\bar\omega &1 &2\omega\\
+ 2\bar\omega &-2\bar\omega &2\bar\omega &-1
+ \end{pmatrix},\qquad K^2=13I_4
+\]
+by \(1+\omega+\omega^2=0\). Thus \(S^2=1053I-J_{1053}\) everywhere.
+Each row has squared norm \(1052\) with \(1052\) odd off-diagonal
+entries, so they all have magnitude one. Now
+\[
+ A=(J-I-S)/2,\qquad A\one=526\one,\qquad A^2=263I-A+263J.
+\]
+This proves the graph assertion. Bordering \(S\) with a row and column
+of ones and a zero corner gives \(C\) with \(C^2=1053I\).
+\hfill\(\square\)
+\newpage
+\begin{center}
+{\Large Two inputs and 4,216 pairwise nonisomorphic graphs}
+\end{center}
+\textbf{A second input.}
+Call the example on page 1 A. For B take \(s=(-1,-1,-1,1,1,1,1,1,1,1)\)
+and the following \(R_0,\ldots,R_3\), one matrix per line and one row
+per word. The plane and incidence indexing are unchanged.
+\begin{center}
+\small\ttfamily
+0002 0021 0022 0220 2001 2102 2111 1221 1211 1112\\
+2211 2002 0121 2220 0201 0010 1011 1200 2110 1212\\
+2210 0200 1020 2012 1102 2020 2120 0120 2200 0222\\
+2021 2212 0221 1202 0101 1111 2202 0122 1022 2000
+\end{center}
+The 40 words and their negatives give the 80 nonzero words.
+Multiplying these small matrices modulo three verifies (2), including
+the mixed products. The file \texttt{construct.py} performs these checks
+for both examples. The existence proof on pages 1--2 is independent of
+all computations below.
+
+\textbf{Descendants.} For a conference matrix \(C\) define the sign of a triple by
+\(\tau(x,y,z)=C_{xy}C_{xz}C_{yz}\). Normalize the row at \(x\)
+to have all off-diagonal entries positive by simultaneous sign changes
+on rows and columns. Deleting \(x\) gives a Seidel matrix with entries
+\(\tau(x,y,z)\) at \(y\ne z\). Its row sums vanish and its square is
+\(1053I-J\) by the bordered matrix identity. In the corresponding graph
+\(G_x\), the pair \(y,z\) is adjacent if and only if \(\tau(x,y,z)=-1\).
+Replacing \(C\) by \(-C\) complements every descendant.
+
+Any isomorphism \(G_x\to G'_{x'}\) extends by \(x\mapsto x'\) to a
+bijection preserving all triple signs. Indeed the sign of a triple
+missing \(x\) is the product of the three signs obtained by adjoining \(x\)
+to its pairs. Hence the same bijection matches the descendants at
+\emph{every} root.
+
+\textbf{An invariant.} Let \(L(x,y)\) count four-cliques through \(y\)
+in \(G_x\). This equals \(L(y,x)\). The counting set is the triangles
+on the points \(z\) with \(\tau(x,y,z)=-1\), where the induced graphs
+in \(G_x\) and \(G_y\) coincide since \(C_{xz}/C_{yz}=-C_{xy}\)
+throughout this set.
+
+In fact \(L(x,y)\) is unchanged on negating \(C\). To see this, normalize
+at \(x\) and split the other points besides \(y\) into neighbors and
+nonneighbors of \(y\). Denote the two diagonal Seidel blocks by \(P,Q\)
+and the intervening block by \(H\). The conference identity gives
+\[
+ P\one=\one,\quad Q\one=-\one,\quad PH+HQ=0,\quad
+ P^2+HH\tr=Q^2+H\tr H=1053I-2J .
+\]
+Consequently \(\mathrm{tr}(P^3+Q^3)=0\), since the two terms involving
+\(H\) cancel by cyclicity. The neighborhood Seidel matrices for the
+two signs are \(P\) and \(-Q\). Their orders, row sums and traces of
+powers through three agree, so their adjacency matrices have equal
+traces of cubes. This proves equality of the triangle counts.
+
+\textbf{Finite check.} Sort the \(1053\) counts at each root into a profile.
+The integer enumeration in \texttt{descendants.cpp} yields \(1054\)
+distinct profiles for A and \(1054\) for B, with disjoint sets. As checks,
+the original graphs have respectively \(784\,427\,652\) and \(784\,450\,494\)
+four-cliques. The unique profiles force every triple-sign preserving
+bijection within either example to fix every point, even when comparing
+opposite signs. The identity cannot reverse a triple sign. Thus all
+\(2\cdot2\cdot1054=4216\) graphs are pairwise nonisomorphic, and each has
+trivial automorphism group.
+\end{document}

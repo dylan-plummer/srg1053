@@ -1,0 +1,9 @@
+srg1053_526_262_263.g6 a9ade3c3739f49bf31d73c7dc10725932018dfd98faf74a4ed47aba45bc97a85
+1053 vertices, 276939 edges, all degrees 526
+pairs by (adjacency, common neighbors) {(0, 263): 276939, (1, 262): 276939}
+bordered conference matrix verified, order 1054
+srg1053_526_262_263_b.g6 7ffbdea10155608eea92b7f0d6fe997ed266bea2ad1274e2a6dc948bf7d0a363
+1053 vertices, 276939 edges, all degrees 526
+pairs by (adjacency, common neighbors) {(0, 263): 276939, (1, 262): 276939}
+bordered conference matrix verified, order 1054
+independent construction equals graph A entry for entry
