@@ -12,6 +12,7 @@ authors:
     affiliation: "VÚB banka"
     orcid: "https://orcid.org/0009-0009-3182-6626"
 version: "1.0"
+doi: 10.5281/zenodo.25768105
 url: "https://github.com/dylan-plummer/srg1053"
 date-released: 2026-12-29
 license: CC-BY-4.0

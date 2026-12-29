@@ -1,8 +1,11 @@
 # A conference matrix of order 1054
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768105.svg)](https://doi.org/10.5281/zenodo.25768105)
+
 Dylan Plummer and Anton Kovaľ. Version 1.0, 29 December 2026. Symmetric conference matrices of order 1054, equivalently conference graphs srg(1053, 526, 262, 263); the row was open
 (listed as undecided) in Brouwer's table when consulted on 27 December 2026. The note is in [`note/srg1053.pdf`](note/srg1053.pdf); the repository is
-https://github.com/dylan-plummer/srg1053.
+https://github.com/dylan-plummer/srg1053, archived at [doi:10.5281/zenodo.25768105](https://doi.org/10.5281/zenodo.25768105)
+(all versions; version 1.0 is [doi:10.5281/zenodo.25768106](https://doi.org/10.5281/zenodo.25768106)).
 
 ## Results
 
