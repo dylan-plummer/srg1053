@@ -1,0 +1,6 @@
+A: L(0,y) in [2978850, 2980888], 658 values, 389 singletons, 1053 labels after one refinement (12s)
+B: L(0,y) in [2978993, 2980739], 608 values, 347 singletons, 1053 labels after one refinement (22s)
+A roots vs A border: 1053/1053 roots excluded (61s)
+B roots vs B border: 1053/1053 roots excluded (101s)
+B roots vs A border: 1054/1054 roots excluded (132s)
+CERTIFICATE OK

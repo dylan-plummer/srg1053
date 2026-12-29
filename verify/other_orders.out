@@ -1,0 +1,16 @@
+pairs of K5: p=5, 10 lines; base Lambda^2 = pI-J: True; position signs balanced: True
+  rule=printed fibres F3^4: order 406: conference; srg(405,202,100,101): True
+  rule=printed fibres F3^2: order 46: conference; srg(45,22,10,11): True
+  rule=cyclic  fibres F3^4: order 406: conference; srg(405,202,100,101): True
+  rule=cyclic  fibres F3^2: order 46: conference; srg(45,22,10,11): True
+AG(2,3): p=9, 12 lines; base Lambda^2 = pI-J: True; position signs balanced: True
+  rule=printed fibres F3^4: order 730: FAILS ((S^2)[0,81] = 119, should be -1)
+  rule=printed fibres F3^2: order 82: FAILS ((S^2)[0,9] = 11, should be -1)
+  rule=cyclic  fibres F3^4: order 730: conference; srg(729,364,181,182): True
+  rule=cyclic  fibres F3^2: order 82: conference; srg(81,40,19,20): True
+PG(2,3): p=13, 13 lines; base Lambda^2 = pI-J: True; position signs balanced: True
+  rule=printed fibres F3^4: order 1054: conference; srg(1053,526,262,263): True
+  rule=printed fibres F3^2: order 118: conference; srg(117,58,28,29): True
+  rule=cyclic  fibres F3^4: order 1054: conference; srg(1053,526,262,263): True
+  rule=cyclic  fibres F3^2: order 118: conference; srg(117,58,28,29): True
+ALL AS EXPECTED

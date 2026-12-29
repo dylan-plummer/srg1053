@@ -7,9 +7,13 @@ authors:
     given-names: Dylan
     affiliation: "Case Western Reserve University School of Medicine"
     orcid: "https://orcid.org/0000-0002-8901-5369"
-version: "0.1"
+  - family-names: Kovaľ
+    given-names: Anton
+    affiliation: "VÚB banka"
+    orcid: "https://orcid.org/0009-0009-3182-6626"
+version: "0.2"
 url: "https://github.com/dylan-plummer/srg1053"
-date-released: 2026-12-27
+date-released: 2026-12-29
 license: CC-BY-4.0
 keywords:
   - conference matrix

@@ -8,7 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks,hypertexnames=false,unicode]{hyperref}
-\hypersetup{pdftitle={A conference matrix of order 1054}}
+\hypersetup{pdftitle={A conference matrix of order 1054},pdfauthor={Dylan Plummer and Anton Kova\v{l}}}
 \setlength{\emergencystretch}{1.5em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -24,24 +24,32 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\tr}{^{\mathsf T}}
 \newcommand{\ket}[1]{[\,#1\,]}
+\newcommand{\exA}{\mathsf A}
+\newcommand{\exB}{\mathsf B}
 \DeclareMathOperator{\srg}{srg}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\Aut}{Aut}
 
 \title{A conference matrix of order 1054}
-\date{Draft for discussion, 28 December 2026; authors to be agreed}
+\author{Dylan Plummer}
+\address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
+\email{dylan.plummer@case.edu}
+\author{Anton Kova\v{l}}
+\address{AI Lead, V\'UB banka, Bratislava, Slovakia\newline ORCID 0009-0009-3182-6626}
+\email{akoval@pobox.sk}
+\date{Draft for both authors, 29 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We construct symmetric conference matrices of order $1054$, and hence conference graphs with parameters $(1053,526,262,263)$, a parameter set that was open in Brouwer's table. The vertex set is $\F_{13}\times\F_3^4$. Between fibres the matrix is the Paley sign of $\F_{13}$ times a $\pm1$ block read off from ten signed ternary linear forms, chosen separately along each of the thirteen lines of the projective plane of order three. The proof reduces the conference identity to a single $4\times4$ Hermitian matrix $K$ over the Eisenstein integers with $K^2=13I$, together with a parity argument that forces every off-diagonal entry to be $\pm1$. Two explicit inputs and their descendants give at least $4216$ pairwise non-isomorphic conference graphs on $1053$ vertices, each with trivial automorphism group. We determine which other orders this template reaches; with the same plane and fibres $\F_3^2$ it gives an explicit conference graph on $117$ vertices.
+We construct symmetric conference matrices of order $1054$, and hence conference graphs with parameters $(1053,526,262,263)$, a parameter set that was listed as open in Brouwer's table. The $1053$ vertices of the graphs are $\F_{13}\times\F_3^4$, and the matrix adds a border. Between fibres the matrix is the Paley sign of $\F_{13}$ times a $\pm1$ block read off from ternary linear forms: at every incidence of a point with one of the thirteen lines of the projective plane of order three a list of ten signed forms is chosen, and the lists are aligned by index along the line. The proof reduces the conference identity to a single $4\times4$ Hermitian matrix $K$ over the Eisenstein integers with $K^2=13I$; a parity argument together with the row norm then forces every off-diagonal entry to be $\pm1$. Two explicit inputs and their descendants give at least $4216$ pairwise non-isomorphic conference graphs on $1053$ vertices, each with trivial automorphism group. We show that the exact template reaches the orders $406$, $730$ and $1054$ and no others (the order $730$ after a cyclic orientation of the three-point lines), bound line-structured templates of this kind in general, and obtain, with the same plane and fibres $\F_3^2$, an explicit conference graph on $117$ vertices.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-A \emph{conference matrix} of order $n$ is an $n\times n$ matrix $C$ with zero diagonal, entries $\pm1$ off the diagonal, and $CC\tr=(n-1)I$. A symmetric one requires $n\equiv2\pmod 4$ and $n-1$ a sum of two squares. Normalizing a symmetric conference matrix to have positive first row and deleting that row and column gives the Seidel matrix of a \emph{conference graph}, a strongly regular graph with parameters $(n-1,\tfrac{n-2}{2},\tfrac{n-6}{4},\tfrac{n-2}{4})$, and conversely; it is also the same as a regular two-graph on $n$ points with Seidel eigenvalues $\pm\sqrt{n-1}$, and as a real equiangular tight frame of $n$ vectors in $\mathbb R^{n/2}$~\cite{BvM}. The Paley construction gives order $q+1$ for every prime power $q\equiv1\pmod 4$, and Mathon's construction gives order $q^2(q+2)+1$ for suitable $q$~\cite{Ma}. Many orders remain open. Brouwer's table~\cite{BrTab} listed $(1053,526,262,263)$ with a question mark when we checked it on 27 December 2026.
+A \emph{conference matrix} of order $n$ is an $n\times n$ matrix $C$ with zero diagonal, entries $\pm1$ off the diagonal, and $CC\tr=(n-1)I$. A symmetric one requires $n\equiv2\pmod 4$ and $n-1$ a sum of two squares. Let $n\ge6$. By changing the signs of some rows and of the same columns, a symmetric conference matrix can be normalized so that its first row is positive off the diagonal; deleting that row and column leaves the Seidel matrix of a \emph{conference graph}, a strongly regular graph with parameters $(n-1,\tfrac{n-2}{2},\tfrac{n-6}{4},\tfrac{n-2}{4})$, and conversely. Equivalently, the switching class of $C$ is a regular two-graph on $n$ points with Seidel eigenvalues $\pm\sqrt{n-1}$, and $I+C/\sqrt{n-1}$ is the Gram matrix of a real equiangular tight frame of $n$ unit vectors in $\mathbb R^{n/2}$~\cite{BvM}. The Paley construction gives order $q+1$ for every prime power $q\equiv1\pmod 4$, and Mathon's construction gives order $q^2(q+2)+1$ whenever $q\equiv3\pmod 4$ and $q+2$ are both prime powers~\cite{Ma}; neither gives $1054$. Many orders remain open. Brouwer's table~\cite{BrTab} listed $(1053,526,262,263)$ as undecided when we consulted it on 27 December 2026.
 
 \begin{theorem}\label{thm:main}
 There is a symmetric conference matrix of order $1054$, and a strongly regular graph with parameters $(1053,526,262,263)$.
@@ -51,17 +59,17 @@ There is a symmetric conference matrix of order $1054$, and a strongly regular g
 There are at least $4216$ pairwise non-isomorphic strongly regular graphs with parameters $(1053,526,262,263)$, each with trivial automorphism group.
 \end{theorem}
 
-The order factors as $1053=13\cdot 3^4$.
+The number of graph vertices factors as $1053=13\cdot 3^4$.
 
 \subsection*{Relation to earlier work}
-The construction is an instance of a \emph{fibred template} that A.~Kova\v{l} proposed and searched in unpublished work in October--December 2026: a Paley-type sign matrix on a base, a group on each fibre, and blocks between fibres read off linear forms on the fibres, so that the conference identity reduces to a small matrix identity on each character. In Kova\v{l}'s version the base is cyclic, the blocks are developed along its differences, the fibres are Paley graphs on $\F_p^2$, and each block joins one positive to one negative direction; for this row he tried Paley$(9)$ fibres over a conference base on $117$ points, without success. Here the blocks are organized along the lines of the projective plane of order three instead of the differences of a group, the fibres are $\F_3^4$, and each block uses ten signed forms. The same plane with fibres $\F_3^2$ gives the conference graph on $117$ vertices of Proposition~\ref{prop:117}, whose blocks join directions of the same sign and so lie outside Kova\v{l}'s original alphabet.
+The construction is an instance of a \emph{fibred template} that the second author proposed and searched in unpublished work in October--December 2026: a Paley-type sign matrix on a base, a group on each fibre, and blocks between fibres read off linear forms on the fibres, so that the conference identity reduces to a small matrix identity on each character. In his version the base points are indexed by a cyclic group and the blocks are developed along its differences, the fibres are Paley graphs on $\F_p^2$, and each block joins a direction on which the fibre Seidel matrix is positive to one on which it is negative. For this row he searched Paley$(9)$ fibres over $117$ cyclically indexed base points, without success. (The base itself cannot be a symmetric circulant: at a character of order three its eigenvalue is a sum over pairs of opposite differences of $\pm2$ or $\mp1$, hence an integer, while it would have to square to $117$.) Here the blocks are organized along the lines of the projective plane of order three instead of the differences of a group, the fibres are $\F_3^4$, and each block uses ten signed forms. On every line, two of the six pairs of fibres join directions of the same sign, $26$ pairs in all against $52$ of opposite sign, so the construction goes beyond an opposite-sign-only alphabet; the same holds for the conference graph on $117$ vertices of Proposition~\ref{prop:117}, which uses the same plane with fibres $\F_3^2$.
 
-Section~\ref{sec:construction} gives the construction, Section~\ref{sec:proof} the proof of Theorem~\ref{thm:main}, and Section~\ref{sec:count} a second input and the proof of Theorem~\ref{thm:count}. Section~\ref{sec:reach} determines which other orders the same template reaches, and Section~\ref{sec:verify} describes the computer checks.
+Section~\ref{sec:construction} gives the construction, Section~\ref{sec:proof} the proof of Theorem~\ref{thm:main}, and Section~\ref{sec:count} a second input and the proof of Theorem~\ref{thm:count}. Section~\ref{sec:reach} determines the orders that the same template reaches, and Section~\ref{sec:verify} describes the computer checks.
 
 \section{The construction}\label{sec:construction}
 
 \subsection*{The plane}
-Write $\lambda_{ij}=\chi(i-j)$ for $i,j\in\F_{13}$, where $\chi$ is the quadratic character with $\chi(0)=0$; the nonzero squares are $1,3,4,9,10,12$. The matrix $\Lambda=(\lambda_{ij})$ is the Seidel matrix of the Paley graph on $\F_{13}$: $\Lambda\one=0$ and $\Lambda^2=13I-J$. The thirteen \emph{ordered lines} in Table~\ref{tab:lines} are the lines of the projective plane of order three on the point set $\F_{13}$; every pair of points lies on exactly one of them. The four positions of every line carry the signs $d=(1,-1,1,-1)$, and every point occurs twice with each sign. Writing $d_{iL}$ for the sign of $i$ in $L$, the table satisfies
+Write $\lambda_{ij}=\chi(i-j)$ for $i,j\in\F_{13}$, where $\chi$ is the quadratic character with $\chi(0)=0$; the nonzero squares are $1,3,4,9,10,12$. The matrix $\Lambda=(\lambda_{ij})$ satisfies $\Lambda\one=0$ and $\Lambda^2=13I-J$. With the convention $S=J-I-2A$ used throughout, it is the Seidel matrix of the graph on $\F_{13}$ whose edges are the nonsquare differences; this is the complement of the usual Paley graph and isomorphic to it by multiplication with a nonsquare. The thirteen \emph{ordered lines} in Table~\ref{tab:lines} are the lines of the projective plane of order three on the point set $\F_{13}$; every pair of points lies on exactly one of them. The four positions of every line carry the signs $d=(1,-1,1,-1)$, and every point occurs twice with each sign. Writing $d_{iL}$ for the sign of $i$ in $L$, the table satisfies
 \begin{equation}\label{eq:sign}
 \prod_{\{j,k\}\subset L\setminus\{i\}}\lambda_{jk}=-d_{iL}\qquad\text{for every line $L$ and every $i\in L$.}
 \end{equation}
@@ -79,21 +87,21 @@ $(3,2,8,5)$ & $(2,7,4,11)$ & $(6,3,11,12)$ & $(4,8,6,9)$ & $(5,9,11,10)$ & $(10,
 \end{table}
 
 \subsection*{Ten signed ternary forms}
-Let $V=\F_3^4$, written as columns. We use four $10\times4$ matrices $R_0,\dots,R_3$ over $\F_3$ whose forty rows represent the forty points of $\mathrm{PG}(3,3)$, each exactly once, and a sign vector $s\in\{\pm1\}^{10}$ with $\sum_h s_h=4$, such that for all $t,u$
+Let $V=\F_3^4$, written as columns; linear forms on $V$ are rows. We use four lists $R_0,\dots,R_3$ of ten forms each ($10\times4$ matrices over $\F_3$) whose forty rows represent the forty points of the dual projective space $\mathrm{PG}(3,3)$, each exactly once, and a sign vector $s\in\{\pm1\}^{10}$ with $\sum_h s_h=4$, such that for all $t,u$
 \begin{equation}\label{eq:forms}
 R_t\tr s=0\qquad\text{and}\qquad R_t\tr\diag(s)R_u=0\qquad\text{over }\F_3 .
 \end{equation}
-For example A, let $e_1,\dots,e_4$ be the coordinate rows, put $E(p,q)=(-p,\,p+q,\,p-q)$ (three rows), and let $R_0$ consist of the rows
+For example~$\exA$, let $e_1,\dots,e_4$ be the coordinate rows and put $E(p,q)=(-p,\,p+q,\,p-q)$ (three rows). The list $R_0$ consists of the seven rows
 \[
--e_3,\quad E(e_2+e_3,e_4),\quad -e_1+e_4+te_3\ (t=0,1,2)\quad\text{with }s_h=+1,\qquad E(e_2,e_4)\quad\text{with }s_h=-1 .
+-e_3,\quad E(e_2+e_3,e_4),\quad -e_1+e_4+te_3\ (t=0,1,2),\qquad\text{with }s_h=+1,
 \]
-With $B=\bigl(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\bigr)$ and $M=\diag(B,B)$ put $R_t=R_0M^t$. A triple $E(p,q)$ has sum $p$ and sum of outer products $-q\tr q$, and the affine triple has sum zero and sum of outer products $-e_3\tr e_3$; this gives~\eqref{eq:forms} for $R_0$, and right multiplication by powers of $M$ preserves it for all pairs. Since $B$ permutes the four points of $\mathrm{PG}(1,3)$ cyclically, the forty rows cover $\mathrm{PG}(3,3)$ once.
+followed by the three rows $E(e_2,e_4)$, with $s_h=-1$. With $\Theta=\bigl(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\bigr)$ and $M=\diag(\Theta,\Theta)$ put $R_{t+1}=R_tM$ for $t=0,1,2$. A triple $E(p,q)$ has sum $p$ and sum of outer products $-q\tr q$, and the affine triple has sum zero and sum of outer products $-e_3\tr e_3$; this gives~\eqref{eq:forms} for $R_0$, and right multiplication by powers of $M$ preserves it for all pairs. For the coverage, $v\mapsto v\Theta$ permutes the four points $10,01,11,12$ of $\mathrm{PG}(1,3)$ cyclically and $\Theta^4=-I$, so the orbits of $\langle M\rangle$ on $\mathrm{PG}(3,3)$ have length four. One orbit consists of the four points with first pair $00$, and contains the first row of $R_0$. Every other orbit contains exactly one vector with first pair $10$, and its last pair identifies the orbit; for rows $2,\dots,10$ of $R_0$ these last pairs are $21,01,11,02,22,12,00,10,20$, all nine possibilities. So the forty rows of $R_0,\dots,R_3$ cover $\mathrm{PG}(3,3)$ once.
 
 \subsection*{The matrix}
-At every point $i$ choose a bijection $t(i,\cdot)$ from the four lines through $i$ to $\{0,1,2,3\}$; for the examples, number the lines in the order of Table~\ref{tab:lines}. Put $F_{iL}(x)=R_{t(i,L)}x\in\F_3^{10}$ and $w(z)=\sum_h s_h\ket{z_h=0}$. The vertex set is $\F_{13}\times V$, of size $1053$.
+At every point $i$ choose a bijection $t(i,\cdot)$ from the four lines through $i$ to $\{0,1,2,3\}$; for the examples, read Table~\ref{tab:lines} row by row from left to right and number the lines through $i$ in the order met. Put $F_{iL}(x)=R_{t(i,L)}x\in\F_3^{10}$, let $\one\in\F_3^{10}$ be the all-ones vector, and for $z\in\F_3^{10}$ let $w(z)=\sum_h s_h\ket{z_h=0}$, an integer. The vertex set is $\F_{13}\times V$, of size $1053$; in the files, vertex $(i,x)$ has index $81i+27x_1+9x_2+3x_3+x_4$ (from $0$), and the bordered matrix has the border first.
 
 \begin{construction}\label{con:main}
-For $i\ne j$ on the line $L$, with $i$ before $j$ in $L$, and all $x,y\in V$, put
+For distinct $i,j$ on the line $L$, with $i$ before $j$ in $L$, and all $x,y\in V$, put
 \begin{equation}\label{eq:off}
 S_{(i,x),(j,y)}=S_{(j,y),(i,x)}=\lambda_{ij}\Bigl(1-\tfrac23\,w\bigl(F_{iL}(x)-F_{jL}(y)+\one\bigr)\Bigr).
 \end{equation}
@@ -110,7 +118,7 @@ Let $A=(J-I-S)/2$, and let $C$ be $S$ bordered by a row and column of ones with 
 
 \bigskip
 \resizebox{\textwidth}{!}{\input{figures/fig_forms.tikz}}
-\caption{The construction on one line, $L=(2,7,4,11)$. (a) The line as a signed $K_4$: each fibre carries its position sign $d$ (blue $+$, orange $-$), each edge the Paley sign $\lambda_{ij}$ (solid $+1$, dashed $-1$), oriented by the order of the line. The shaded triangle opposite the fibre $2$ illustrates~\eqref{eq:sign}. (b) The forty projective directions of each fibre, drawn as the four rows $R_0,\dots,R_3$ of ten forms. At each fibre the line uses the row $R_{t(i,L)}$ (light green), here $R_3,R_2,R_2,R_1$, so different fibres of one line see different rows. A thread takes the same form index $h=3$ in all four fibres (dark green); the words below are the directions it meets in $\F_3^4$. The four characters span one of the $130$ invariant spaces $U_{L,h}$, on which $S$ acts by the displayed $4\times4$ matrix. (c) The ten signed forms of example A: rows are $R_0,\dots,R_3$ with $R_{t+1}=R_tM$, columns are the orbits of $M$ on directions, so the forty entries are the forty points of $\mathrm{PG}(3,3)$; the column signs are $s_h$. The framed column is the thread of (b).}\label{fig:point}
+\caption{The construction on one line, $L=(2,7,4,11)$. (a) The line as a signed $K_4$: each fibre carries its position sign $d$ (blue $+$, orange $-$), each edge the Paley sign $\lambda_{ij}$ (solid $+1$, dashed $-1$), oriented by the order of the line. The shaded triangle opposite the fibre $2$ illustrates~\eqref{eq:sign}. (b) The forty projective directions of each fibre, drawn as the four lists $R_0,\dots,R_3$ of ten forms. At each fibre the line uses the list $R_{t(i,L)}$ (light green), here $R_3,R_2,R_2,R_1$; the choice can vary from fibre to fibre. A thread takes the same form index $h=3$ in all four fibres (dark green); the words below are the directions it meets in $\F_3^4$. The four characters span one of the $130$ invariant spaces $U_{L,h}$, on which $S$ acts by $-9s_hK_L$; the displayed matrix is $K_L$. The conjugate spaces carry the conjugate action. (c) The ten signed forms of example~$\exA$: rows are $R_0,\dots,R_3$ with $R_{t+1}=R_tM$ ($t=0,1,2$), columns are the orbits of $M$ on directions, so the forty entries are the forty points of $\mathrm{PG}(3,3)$; the column signs are $s_h$. The framed column is the thread of (b).}\label{fig:point}
 \end{figure}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
@@ -119,16 +127,16 @@ Let $A=(J-I-S)/2$, and let $C$ be $S$ bordered by a row and column of ones with 
 Every entry~\eqref{eq:off} and every off-diagonal entry~\eqref{eq:in} is an odd integer, and the diagonal of $S$ is zero.
 \end{lemma}
 \begin{proof}
-For $z\in\F_3$ we have $\ket{z=0}\equiv1-z^2\pmod 3$, so $w(z)\equiv4-z\tr\diag(s)z\pmod 3$. In~\eqref{eq:off}, $z=R_tx-R_uy+\one$, and~\eqref{eq:forms} kills every term of $z\tr\diag(s)z$ except $\one\tr\diag(s)\one=4$; hence $w\equiv0$, the entry is $1-2(w/3)$ and is an odd integer. In~\eqref{eq:in}, $z=R_t(x-y)$ and $z\tr\diag(s)z\equiv0$, so every $w\equiv1$; the four signs $d_{iL}$ sum to zero, so the numerator is divisible by $3$, and for $x=y$ it is $4\sum_L d_{iL}=0$. If $x\ne y$, exactly $13$ of the forty projective directions vanish on $x-y$, and each contributes one term $d_{iL}s_h=\pm1$ to the numerator, which is therefore odd.
+For a scalar $a\in\F_3$ we have $\ket{a=0}\equiv1-a^2\pmod 3$, so for $z\in\F_3^{10}$, since $\sum_hs_h=4$, $w(z)\equiv4-z\tr\diag(s)z\pmod 3$. In~\eqref{eq:off}, $z=R_tx-R_uy+\one$, and~\eqref{eq:forms} kills every term of $z\tr\diag(s)z$ except $\one\tr\diag(s)\one=4$; hence $w\equiv0\pmod3$, and the entry $\lambda_{ij}(1-2(w/3))$ is an odd integer. In~\eqref{eq:in}, $z=R_t(x-y)$ and $z\tr\diag(s)z\equiv0$, so every $w\equiv1$; the four signs $d_{iL}$ sum to zero, so the numerator is divisible by $3$, and for $x=y$ every $w$ equals $4$ and the numerator is $4\sum_L d_{iL}=0$. If $x\ne y$, exactly $13$ of the forty projective directions vanish on $x-y$, and each contributes one term $d_{iL}s_h=\pm1$ to the numerator, which is therefore odd; dividing by $3$ keeps it odd. The block~\eqref{eq:in} is symmetric because $w(-z)=w(z)$.
 \end{proof}
 
 \begin{lemma}\label{lem:square}
 $S\one=0$ and $S^2=1053\,I-J$.
 \end{lemma}
 \begin{proof}
-\emph{Constant on fibres.} The average of $w$ over $y\in V$ is $\sum_h s_h/3=4/3$ in both formulas, so on functions constant on each fibre $S$ acts as $81\cdot\frac19\Lambda=9\Lambda$. Hence $S\one=0$ and $S^2=81(13I-J_{13})$ there, which is $1053I-J$ restricted to these functions.
+\emph{Constant on fibres.} Every nonzero form takes each value equally often on $V$, so the average of $w$ over $y\in V$ is $\sum_h s_h/3=4/3$ in both formulas. Hence the diagonal blocks have zero row sums, and an off-diagonal block has row sums $81\lambda_{ij}(1-\frac89)=9\lambda_{ij}$, so on functions constant on each fibre $S$ acts as $9\Lambda$. Thus $S\one=0$ and $S^2=81(13I-J_{13})$ there, which is $1053I-J$ restricted to these functions.
 
-\emph{The other characters.} Let $\omega=e^{2\pi i/3}$ and $\psi_v(x)=\omega^{v\cdot x}$. For a line $L$, a row index $h$ and $i\in L$, let $v_i$ be row $h$ of $R_{t(i,L)}$, and let $U_{L,h}$ be the span of the four functions $\delta_i\otimes\psi_{v_i}$, $i\in L$. By the coverage of $\mathrm{PG}(3,3)$, these $13\cdot10$ spaces and their complex conjugates are mutually orthogonal and span all functions that are orthogonal to the fibre constants. Expanding $3\ket{z=0}=1+\omega^z+\omega^{-z}$ in~\eqref{eq:off} and~\eqref{eq:in} and using character orthogonality, $S$ maps $U_{L,h}$ to itself with matrix $-9s_hK_L$, where $K_L$ has diagonal $(d_{iL})_{i\in L}$ and entries $2\lambda_{ij}\omega$ above the diagonal (and their conjugates below). Conjugating by the diagonal signs that remove the three $\lambda$'s in the first row and using~\eqref{eq:sign}, every $K_L$ becomes
+\emph{The other characters.} Let $\omega=e^{2\pi i/3}$ and $\psi_v(x)=\omega^{v\cdot x}$. For a line $L$, a form index $h$ and $i\in L$, let $v_i$ be row $h$ of $R_{t(i,L)}$, and let $U_{L,h}$ be the span of the four functions $\delta_i\otimes\psi_{v_i}$, $i\in L$, taken in the order of $L$. By the coverage of $\mathrm{PG}(3,3)$, these $13\cdot10=130$ spaces and their complex conjugates are mutually orthogonal and span all functions that are orthogonal to the fibre constants ($13\cdot80$ dimensions). Expanding $3\ket{a=0}=1+\omega^a+\omega^{-a}$ in~\eqref{eq:off} and~\eqref{eq:in} and using character orthogonality, $S$ maps $U_{L,h}$ to itself with matrix $-9s_hK_L$ in this basis, where $K_L$ has diagonal $(d_{iL})_{i\in L}$ and entries $2\lambda_{ij}\omega$ above the diagonal (and their conjugates below), and $S$ annihilates the components of $U_{L,h}$ on fibres outside $L$. Conjugating by the diagonal signs that remove the three $\lambda$'s in the first row and using~\eqref{eq:sign}, every $K_L$ becomes
 \[
 K=\begin{pmatrix}
 1&2\omega&2\omega&2\omega\\
@@ -141,16 +149,16 @@ by $1+\omega+\omega^2=0$. So $S^2=81\cdot13=1053$ on every $U_{L,h}$ and its con
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Lemma~\ref{lem:square} every row of $S$ has squared norm $1052$, and by Lemma~\ref{lem:odd} its $1052$ off-diagonal entries are odd integers. So all of them are $\pm1$. So $A$ is a $0/1$ matrix with every row sum $526$ and $A^2=263I-A+263J$, which are the identities of an $\srg(1053,526,262,263)$. The bordered matrix $C$ satisfies $C^2=1053I$.
+By Lemma~\ref{lem:square} every row of $S$ has squared norm $1052$, and by Lemma~\ref{lem:odd} its $1052$ off-diagonal entries are odd integers, each contributing at least $1$. So all of them are $\pm1$. Then $A$ is a $0/1$ matrix with every row sum $526$, and expanding $4A^2=(J-I-S)^2$ with $JS=SJ=0$ gives $A^2=263I-A+263J$, which are the identities of an $\srg(1053,526,262,263)$. The bordered matrix $C$ satisfies $C^2=1053I$.
 \end{proof}
 
 \begin{remark}\label{rem:family}
-Nothing in the proof depends on the bijections $t(i,\cdot)$, so every one of the $(4!)^{13}$ choices, and every choice of forms satisfying~\eqref{eq:forms} with the coverage property, gives a conference matrix of order $1054$. We do not claim that different choices give inequivalent matrices.
+Nothing in the proof depends on the bijections $t(i,\cdot)$, so every one of the $(4!)^{13}$ choices, and every choice of forms satisfying~\eqref{eq:forms} with $\sum_hs_h=4$ and the coverage property, gives a conference matrix of order $1054$. (Replacing $s$ by $-s$ keeps the coverage and~\eqref{eq:forms}, but changes the sign sum to $-4$ and breaks the computation on the fibre constants.) We do not claim that different choices give inequivalent matrices.
 \end{remark}
 
 \section{A second input, descendants, and Theorem~\ref{thm:count}}\label{sec:count}
 
-\subsection*{Example B}
+\subsection*{Example \texorpdfstring{$\exB$}{B}}
 Take $s=(-1,-1,-1,1,1,1,1,1,1,1)$ and, one row per word,
 \begin{center}\small\ttfamily
 \begin{tabular}{l}
@@ -160,76 +168,120 @@ $R_2$: 2210 0200 1020 2012 1102 2020 2120 0120 2200 0222\\
 $R_3$: 2021 2212 0221 1202 0101 1111 2202 0122 1022 2000
 \end{tabular}
 \end{center}
-These satisfy~\eqref{eq:forms}, and the forty words and their negatives are the eighty nonzero vectors of $\F_3^4$; the plane and the indexing are those of example A.
+These satisfy~\eqref{eq:forms}, and the forty words and their negatives are the eighty nonzero vectors of $\F_3^4$; the plane, the numbering $t(i,\cdot)$ and the vertex indices are those of example~$\exA$. We write $C_\exA$ and $C_\exB$ for the two bordered matrices.
 
 \subsection*{Descendants}
-For a symmetric conference matrix $C$ of order $1054$ and a point $x$, normalize the row of $x$ to be positive by simultaneous sign changes and delete $x$. The result is the Seidel matrix of a conference graph $G_x$ on $1053$ vertices, and $y,z$ are adjacent in $G_x$ exactly when the triple sign $\tau(x,y,z)=C_{xy}C_{xz}C_{yz}$ is $-1$. Replacing $C$ by $-C$ complements every $G_x$. An isomorphism $G_x\to G'_{x'}$ extends, by $x\mapsto x'$, to a bijection that preserves all triple signs, and so it maps $G_z$ onto $G'_{\phi(z)}$ for every root $z$.
+Let $C$ be a symmetric conference matrix of order $1054$ on a point set $P$. For distinct $a,b,c\in P$ put $\tau_C(a,b,c)=C_{ab}C_{ac}C_{bc}$; it is unchanged by simultaneous sign changes of rows and columns, and $\tau_{-C}=-\tau_C$. For four distinct points the product of the four triple signs is $1$, since every entry occurs twice. For a root $x\in P$, normalize the row of $x$ to be positive off the diagonal and delete $x$: the result is the Seidel matrix of a conference graph $G_x(C)$ on $P\setminus\{x\}$, in which $b,c$ are adjacent exactly when $\tau_C(x,b,c)=-1$. Replacing $C$ by $-C$ complements every $G_x(C)$.
 
-Let $L(x,y)$ be the number of four-cliques of $G_x$ through $y$, that is, the number of triangles in the neighborhood of $y$ in $G_x$. The \emph{profile} of a root $x$ is the sorted list of $L(x,y)$ over $y\neq x$.
+Let $C'$ be a second such matrix on $P'$, and let $\psi\colon G_x(C)\to G_{x'}(C')$ be an isomorphism. Extend it to the bijection $\phi\colon P\to P'$ with $\phi(x)=x'$. Then $\phi$ preserves the triple signs through $x$, and by the four-point identity $\tau_C(a,b,c)=\tau_C(x,a,b)\tau_C(x,a,c)\tau_C(x,b,c)$ it preserves all of them. Hence $\phi$ maps $G_z(C)$ isomorphically onto $G_{\phi(z)}(C')$ for every root $z\in P$.
+
+Let $L_C(x,y)$ be the number of four-cliques of $G_x(C)$ through $y$, that is, the number of triangles in the neighborhood of $y$ in $G_x(C)$. By the above, $L_{C'}(\phi(x),\phi(y))=L_C(x,y)$ for all distinct $x,y$. The \emph{profile} of a root $x$ is the sorted list of $L_C(x,y)$ over $y\neq x$.
 
 \begin{lemma}\label{lem:L}
-$L(x,y)=L(y,x)$, and $L$ is unchanged when $C$ is replaced by $-C$.
+$L_C(x,y)=L_C(y,x)$, and $L_{-C}=L_C$.
 \end{lemma}
 \begin{proof}
-The neighborhood of $y$ in $G_x$ and the neighborhood of $x$ in $G_y$ are the same set $Z=\{z:\tau(x,y,z)=-1\}$. For $z,z'\in Z$ we have $\tau(x,z,z')\tau(y,z,z')=(C_{xz}C_{yz})(C_{xz'}C_{yz'})=(-C_{xy})^2=1$, so $G_x$ and $G_y$ induce the same graph on $Z$, and $L(x,y)=L(y,x)$.
+The neighborhood of $y$ in $G_x(C)$ and the neighborhood of $x$ in $G_y(C)$ are the same set $Z=\{z:\tau_C(x,y,z)=-1\}$. For distinct $z,z'\in Z$ we have $\tau_C(x,z,z')\tau_C(y,z,z')=(C_{xz}C_{yz})(C_{xz'}C_{yz'})=(-C_{xy})^2=1$, so $G_x(C)$ and $G_y(C)$ induce the same graph on $Z$, and $L_C(x,y)=L_C(y,x)$.
 
-For the second claim let $S_x$ be the Seidel matrix of $G_x$, so $S_x\one=0$ and $S_x^2=1053I-J$. Split the vertices other than $y$ into the neighbors $Z$ and the non-neighbors $Z'$ of $y$, and write $P$, $Q$ for the diagonal blocks of $S_x$ on $Z$, $Z'$ and $H$ for the block between them. The row of $y$ is $-\one$ on $Z$ and $\one$ on $Z'$, and the identities for $S_x$ give
+For the second claim let $S_x$ be the Seidel matrix of $G_x(C)$, so $S_x\one=0$ and $S_x^2=1053I-J$. Split the vertices other than $y$ into the neighbors $Z$ and the non-neighbors $Z'$ of $y$ (two sets of size $526$), and write $P$, $Q$ for the diagonal blocks of $S_x$ on $Z$, $Z'$ and $H$ for the block between them. The row of $y$ is $-\one$ on $Z$ and $\one$ on $Z'$, and the identities for $S_x$ give
 \[
 P\one=\one,\quad Q\one=-\one,\quad PH+HQ=0,\quad P^2+HH\tr=Q^2+H\tr H=1053I-2J .
 \]
-Hence $\operatorname{tr}P^3+\operatorname{tr}Q^3=-\operatorname{tr}\bigl((PH+HQ)H\tr\bigr)=0$, using $\operatorname{tr}P=\operatorname{tr}Q=0$ and $\one\tr P\one+\one\tr Q\one=0$. Replacing $C$ by $-C$ complements $G_x$, and the neighborhood of $y$ becomes $Z'$ with Seidel matrix $-Q$. The two neighborhood graphs are regular of the same degree (their Seidel row sums are both $1$) and their Seidel matrices have equal traces of cubes, so they have equal numbers of triangles.
+Multiplying the last two identities by $P$ and by $Q$, taking traces and adding gives $\operatorname{tr}P^3+\operatorname{tr}Q^3=-\operatorname{tr}\bigl((PH+HQ)H\tr\bigr)=0$, using $\operatorname{tr}P=\operatorname{tr}Q=0$ and $\one\tr P\one+\one\tr Q\one=0$. Replacing $C$ by $-C$ complements $G_x(C)$, and the neighborhood of $y$ becomes $Z'$ with Seidel matrix $-Q$. The two neighborhood graphs are regular of the same degree (their Seidel row sums are both $1$) and their Seidel matrices have equal traces of cubes, so they have equal numbers of triangles.
 \end{proof}
 
+For an input $C$ let $\mathcal V_C=\{L_C(0,y):y\ne0\}$ be the set of values at the border $0$. The following facts were computed (Section~\ref{sec:verify}; the two authors' programs agree).
+\begin{enumerate}[(i)]
+\item For $C=C_\exA$ and for $C=C_\exB$, every root $x\ne0$ has a point $y$ with $L_C(x,y)\notin\mathcal V_C$.
+\item Every root $x$ of $C_\exB$, including $x=0$, has a point $y$ with $L_{C_\exB}(x,y)\notin\mathcal V_{C_\exA}$.
+\item In the border graph $G_0(C)$ of each input, label every vertex $y$ by $L_C(0,y)$ and append the sorted list of the labels of its neighbors: the $1053$ resulting labels are distinct. Moreover some labels $L_C(0,y)$ occur only once, for instance at the points $2,3$ for $C_\exA$ (values $2980102$ and $2979859$) and at $4,5$ for $C_\exB$ (values $2979639$ and $2980122$).
+\end{enumerate}
+The values $L_C(0,y)$ lie in $[2978850,2980888]$ for $C_\exA$ ($658$ distinct values, $389$ of them occurring once) and in $[2978993,2980739]$ for $C_\exB$ ($608$ values, $347$ occurring once).
+
 \begin{proof}[Proof of Theorem~\ref{thm:count}]
-For each of A and B, the $1054$ profiles are pairwise distinct, and the two sets of profiles are disjoint (computed; Section~\ref{sec:verify}). An isomorphism between two of the graphs $G_x$ for $\pm C_A,\pm C_B$ would induce a triple-sign preserving bijection matching the profiles at every root; with all profiles distinct it fixes every point, so it is the identity on a single matrix, which cannot turn $C$ into $-C$. Hence the $2\cdot2\cdot1054=4216$ graphs are pairwise non-isomorphic, and the same argument shows that each has trivial automorphism group.
+Consider the $4216$ graphs $G_x(\varepsilon C)$ with $C\in\{C_\exA,C_\exB\}$, $\varepsilon=\pm1$ and $x$ one of the $1054$ points, and let $\psi\colon G_x(\varepsilon C)\to G_{x'}(\varepsilon' C')$ be an isomorphism, extended to $\phi$ as above. By Lemma~\ref{lem:L} the signs do not affect $L$, so $\phi$ maps the profile of every point to the profile of its image. By (ii), no point of $C_\exB$ has the profile of the border of $C_\exA$; hence $C'=C$. By (i), the border is the only point of $C$ with its profile, so $\phi(0)=0$, and $\phi$ restricts to an isomorphism $G_0(\varepsilon C)\to G_0(\varepsilon' C)$ that preserves the labels $L_C(0,\cdot)$. If $\varepsilon'=\varepsilon$, it is an automorphism of $G_0(C)$ preserving the refined labels of (iii), hence the identity; so $\phi$ is the identity and $x'=x$. If $\varepsilon'=-\varepsilon$, then $G_0(\varepsilon'C)$ is the complement of $G_0(\varepsilon C)$, and $\phi$ fixes the two points with singleton labels named in (iii) while reversing their adjacency, which is impossible. So the $4216$ graphs are pairwise non-isomorphic, and the case $x'=x$, $\varepsilon'=\varepsilon$, $C'=C$ shows that each has trivial automorphism group.
 \end{proof}
+
+\begin{remark}\label{rem:profiles}
+The construction package also computed all $2108$ profiles of the two positive inputs and found them pairwise distinct, within and across the inputs; rerunning its program reproduces its recorded output. The proof above needs only the comparisons (i)--(iii).
+\end{remark}
 
 \section{Which orders the template reaches}\label{sec:reach}
 
 \subsection*{The exact template}
-Keep the shape of Construction~\ref{con:main}, but allow $p$ fibres $\F_3^n$ with $N=3^n$, an outer sign matrix $\Lambda$ on $p$ points with $\Lambda\one=0$ and $\Lambda^2=pI-J$, and a $2$-$(p,k,1)$ design with $r$ lines through each point, each carrying $(N-1)/(2r)$ forms at each of its points. The computation of Lemma~\ref{lem:square} then gives the matrix $-\tfrac N9s_hK_L$ on each line space, with $K_L$ of the same shape and $(K_L^2)_{ii}=4k-3$. The identity $S^2=pN\,I-J$ therefore requires
+Keep the shape of Construction~\ref{con:main}: a base of $p\ge2$ points with a symmetric matrix $\Lambda$ with zero diagonal, entries $\pm1$ elsewhere, $\Lambda\one=0$ and $\Lambda^2=pI-J$; a $2$-$(p,k,1)$ design with $p>k\ge2$ and $r$ lines through every point, its points ordered on every line; position signs $d_{iL}=\pm1$ with $\sum_{L\ni i}d_{iL}=0$; fibres $V=\F_3^n$ with $N=3^n$; at every incidence a list of $(N-1)/(2r)$ forms, the lists at each point covering the dual $\mathrm{PG}(n-1,3)$ once, aligned by index along each line, with common signs $s_h$ of sum $\sigma$ and with~\eqref{eq:forms}; and the blocks~\eqref{eq:off} and~\eqref{eq:in}. The base identities make $\Lambda$ the core of a symmetric conference matrix of order $p+1$, so $p\equiv1\pmod4$. As in Lemma~\ref{lem:square}, $S$ acts on the fibre constants as $\frac N9(9-2\sigma)\Lambda$, and on each line space as $-\frac N9s_hK_L$, where $K_L$ has diagonal $(d_{iL})$ and entries $2\lambda_{ij}\omega$ above the diagonal, so $(K_L^2)_{ii}=1+4(k-1)=4k-3$. The identity $S^2=pN\,I-J$ therefore requires
 \[
-N(4k-3)=81p,\qquad p=1+r(k-1),\qquad r\mid\tfrac{N-1}{2}.
+N(9-2\sigma)^2=81,\qquad N(4k-3)=81p,\qquad p-1=r(k-1),\qquad r\mid\tfrac{N-1}{2}.
 \]
-For $N=81$ this forces $r=4$ and, by Fisher's inequality, $k\le4$: the cases are $(p,k)=(5,2)$, $(9,3)$ and $(13,4)$, of orders $406$, $730$ and $1054$. Orders $406$ and $730$ were known (Brouwer's table lists $(405,202,100,101)$ and the Paley graph on $729$ vertices). For $N=9$ the identity would need $4k-3=9p$, which is impossible because $k\le p$. For odd $n$ the order $pN+1$ is $\equiv 0\pmod 4$, so there is no symmetric conference matrix, and for $n\ge6$ the order exceeds $1300$. So, below $1300$ vertices, this exact template reaches only the three orders above, and $1054$ is the only one that was open.
+The first condition leaves $N\in\{9,81\}$, and $N=9$ contradicts the second since $4k-3<9p$. So $N=81$, $\sigma=4$ (the sum of ten signs is even), $p=4k-3$ and $r=4$, and Fisher's inequality $pr/k\ge p$ gives $k\le4$. The candidates are $(p,k)=(5,2)$, $(9,3)$ and $(13,4)$, of orders $406$, $730$ and $1054$. Their off-diagonal entries of $K_L^2$ must vanish as well, and on a three-point line they cannot.
+
+\begin{remark}\label{rem:triangle}
+On a line with three points in positions $1<2<3$, $(K_L^2)_{12}=2(d_1+d_2)\lambda_{12}\,\omega+4\lambda_{13}\lambda_{23}$. The second term is a nonzero integer, and $1,\omega$ are linearly independent over $\mathbb Q$, so no choice of signs works. If instead the shift $\one$ in~\eqref{eq:off} is replaced by $(b-a)\one$ for positions $a<b$ numbered $0,1,2$ (equivalently, the three pairs are oriented as a directed triangle and the shift $\one$ is taken along the arrows), the entries above the diagonal become $2\lambda_{ab}\,\omega^{b-a}$. The new shift is never $0$, so Lemma~\ref{lem:odd} is unchanged.
+\end{remark}
+
+\begin{proposition}\label{prop:orders}
+The exact template reaches exactly the orders $406$, $730$ and $1054$, the order $730$ with the oriented shift of Remark~\ref{rem:triangle}. Explicitly, with forms~$\exA$ at every incidence and the incidences at each point numbered in the order in which the lines are listed:
+\begin{enumerate}[(a)]
+\item \emph{Pairs.} On $\F_5$ take $\lambda_{ij}=\chi(i-j)$, the lines $(i,i+a)$ for $i=0,\dots,4$ and $a=1,2$ in this order, and the position signs $+,-$ at the two ends. This gives order $406$.
+\item \emph{Affine triples.} Number the points of $\F_3^2$ lexicographically. For the covectors $u=(1,0),(0,1),(1,1),(1,2)$ in turn list the lines $u\cdot x=0,1,2$, with their points in increasing order. Put $\sigma_L=+1$ on the first two parallel classes and $\sigma_L=-1$ on the others, $\lambda_{ij}=\sigma_L$ for $i,j\in L$, and $d_{iL}=-\sigma_L$. With the oriented shift this gives order $730$.
+\item \emph{The plane.} Table~\ref{tab:lines}, as in Section~\ref{sec:construction}, gives order $1054$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (a), $K_L=\bigl(\begin{smallmatrix}1&2\lambda\omega\\2\lambda\bar\omega&-1\end{smallmatrix}\bigr)$ and $K_L^2=5I$. In (b), the base matrix has zero row sums and square $9I-J$ (its eigenvalues on the nonconstant characters of $\F_3^2$ are $3\sigma_L$ for the parallel class of the character), every point has two signs of each kind, and conjugation by a diagonal unitary turns $\sigma_L$ times the matrix with diagonal $-1$ and entries $2\omega^{b-a}$ into $\sigma_L(2J_3-3I_3)$, whose square is $9I_3$. The rest is the proof of Theorem~\ref{thm:main}; all three matrices were also checked by computer (Section~\ref{sec:verify}).
+\end{proof}
+
+Orders $406$ and $730$ were known: Brouwer's table lists $(405,202,100,101)$, and $730=3^6+1$ is a Paley order. We do not identify our matrices of these orders with known ones.
 
 \subsection*{A count for line-structured templates}
-More generally, let $S$ be a symmetric matrix on $p$ fibres $V=\F_\ell^n$ of size $N$, with zero diagonal, $\pm1$ entries elsewhere, $S\one=0$ and $S^2=pN\,I-J$. Let $D=(N-1)/(\ell-1)$ be the number of projective directions of $V$. Assume:
+More generally, let $\ell$ be a prime power, $V=\F_\ell^n$, $N=\ell^n$, and let $D=(N-1)/(\ell-1)$ be the number of points of the dual projective space. Fix a nontrivial additive character $\psi$ of $\F_\ell$; every dual point $u$ gives the $\ell-1$ nonconstant characters $x\mapsto\psi(c\,u\cdot x)$, $c\in\F_\ell^*$. Let $S$ be a symmetric matrix on $p\ge2$ fibres $V$, with zero diagonal, $\pm1$ entries elsewhere, $S\one=0$ and $S^2=pN\,I-J$. Assume:
 \begin{enumerate}[(a)]
-\item \emph{conference fibres:} every diagonal block $S_{ii}$ has eigenvalues $\pm\sqrt N$ on the nonconstant characters of $V$;
-\item the fibre sums are $S_{ij}\one=\sqrt N\lambda_{ij}\one$ for $i\ne j$;
-\item \emph{line structure:} there is a linear space on the fibres, not a single line, and at every fibre $i$ the directions are partitioned among the lines through $i$, $m_L\ge1$ of them for the line $L$, such that for $i\ne j$ on $L$ the block $S_{ij}$ maps the characters of the directions of $L$ at $j$ bijectively onto those of $L$ at $i$ and annihilates all other nonconstant characters.
+\item \emph{conference fibres:} every nonconstant character of $V$ is an eigenvector of every diagonal block $S_{ii}$, with eigenvalue $\pm\sqrt N$;
+\item for $i\ne j$, $S_{ij}\one=\sqrt N\lambda_{ij}\one$ with $\lambda_{ij}=\pm1$;
+\item \emph{line structure:} there is a linear space on the fibres with at least two lines, and at every fibre $i$ the dual points are partitioned among the lines through $i$, $m_L\ge1$ of them for the line $L$. Let $W_{iL}$ be the span of the $m_L(\ell-1)$ characters of these points. For $i\ne j$ on $L$, the block $S_{ij}$ maps $W_{jL}$ into $W_{iL}$ and annihilates every nonconstant character outside $W_{jL}$.
 \end{enumerate}
-The main construction satisfies (a)--(c) with $\ell=3$, $N=81$, $D=40$ and $m_L=10$.
+The main construction satisfies (a)--(c) with $\ell=3$, $N=81$, $D=40$ and $m_L=10$. Condition (c) asks less than a bijection between individual characters; in the main construction the blocks multiply characters by factors of modulus $18$. By (a) and the Frobenius norm $N(N-1)$ of $S_{ii}$, the diagonal blocks have zero row sums; then by (b) $S$ acts on the fibre constants as $\sqrt N\,\Lambda$ with $\Lambda=(\lambda_{ij})$, so $\Lambda\one=0$, $\Lambda^2=pI-J$, and $p\equiv1\pmod4$.
 
 \begin{proposition}\label{prop:count}
 Under (a)--(c), $(k_L-1)D=m_L(p-1)$ for every line $L$ of size $k_L$, and $p\le D^2-D+1$.
 \end{proposition}
 \begin{proof}
-Fix $i\in L$ and sum the diagonal entries of $S^2$ over the $m_L(\ell-1)$ normalized characters of $L$ at $i$. By (a) each contributes $N$ from $S_{ii}$. Since $S_{ij}$ has $\pm1$ entries, the sum of the squares of its singular values is $N^2$; by (b) the constant vector contributes $N$, and by (c) the remaining $N^2-N$ is carried by the characters of $L$ at $i$. Hence $m_L(\ell-1)N+(k_L-1)(N^2-N)=m_L(\ell-1)\,pN$, which is the identity since $N-1=(\ell-1)D$. For the bound, a point off a line $L$ lies on $k_L$ lines meeting $L$, so $r\ge k_L=1+m_L(p-1)/D\ge1+(p-1)/D$, while $r\le D$ because every line through a point receives at least one direction.
+Fix $i\in L$ and take the trace of $S^2$ over an orthonormal basis of $W_{iL}$, which consists of $m_L(\ell-1)$ characters. By (a), $S_{ii}^2$ contributes $N$ for each of them. For $j\ne i$ on $L$, the block $S_{ij}$ has squared Frobenius norm $N^2$, of which the constants carry $N$ by (b); by (c) the remaining $N^2-N$ lies in $W_{iL}$, and constants map to constants. For $j$ on another line through $i$, the image of $S_{ij}$ is orthogonal to $W_{iL}$. Hence $m_L(\ell-1)N+(k_L-1)(N^2-N)=m_L(\ell-1)\,pN$, which is the identity since $N-1=(\ell-1)D$. For the bound, let $z$ be a fibre off $L$; it exists since there are at least two lines. The $k_L$ lines joining $z$ to the points of $L$ are distinct, so the number $r_z$ of lines through $z$ satisfies $r_z\ge k_L$, and $r_z\le D$ because every line through $z$ receives at least one dual point. So $D\ge k_L=1+m_L(p-1)/D\ge1+(p-1)/D$.
 \end{proof}
 
 \begin{corollary}\label{cor:9p}
-With fibres $\F_3^2$ ($D=4$), a line-structured template of this kind has at most $13$ fibres. In particular it gives none of the open conference rows $9p$ with $p\ge29$ ($261$, $333$, $369$, $477$, $549$, $657$, $801$, $873$, $909$, $981$, $1017$, $1233$). With fibres $\F_3^4$ it reaches no open conference row below $1300$ other than $1053$.
+With fibres $\F_3^2$ ($D=4$), a template satisfying (a)--(c) has at most $13$ fibres; in particular it gives none of the open conference rows $9p$ with $p\ge29$, namely $261$, $333$, $369$, $477$, $549$, $657$, $801$, $873$, $909$, $981$, $1017$, $1233$. With fibres of size $81$ and fewer than $1300$ vertices, $p\le16$ and $p\equiv1\pmod4$ leave $p\in\{5,9,13\}$, that is $405$, $729$ and $1053$ vertices, of which only $1053$ was open.
 \end{corollary}
 
-The case of a single line through all fibres is not covered: there (c) puts no restriction on the blocks.
+If the linear space consists of a single line through all fibres, then (c) only says that the blocks map nonconstant characters to nonconstant characters, which already follows from (b) and symmetry; the identity of Proposition~\ref{prop:count} then holds automatically ($k=p$, $m=D$) and gives no bound. A stronger requirement, such as a bijection between individual characters up to scalars, would still restrict the blocks.
 
 \subsection*{The same plane with fibres \texorpdfstring{$\F_3^2$}{F3\textasciicircum 2}}
 The bound of Corollary~\ref{cor:9p} is attained.
 
 \begin{proposition}\label{prop:117}
-On $\F_{13}\times\F_3^2$, with the plane, $\lambda$ and the signs $d$ of Section~\ref{sec:construction}, let $u_0,\dots,u_3$ be the directions $(1,0),(0,1),(1,1),(1,2)$ and $u_{iL}=u_{t(i,L)}$. For $i$ before $j$ on $L$ put $S_{(i,x),(j,y)}=\lambda_{ij}\bigl(2\ket{u_{iL}\!\cdot x-u_{jL}\!\cdot y=2}-1\bigr)$, and within a fibre put $S_{(i,x),(i,y)}=d_{iL}$ for the unique line $L\ni i$ with $u_{iL}\cdot(x-y)=0$ ($x\ne y$). Then $S^2=117I-J$, and $A=(J-I-S)/2$ is an $\srg(117,58,28,29)$ with trivial automorphism group.
+On $\F_{13}\times\F_3^2$, with the plane, $\lambda$, the signs $d$ and the numbering $t(i,\cdot)$ of Section~\ref{sec:construction}, let $u_0,\dots,u_3$ be the covectors $(1,0),(0,1),(1,1),(1,2)$ and $u_{iL}=u_{t(i,L)}$. Let $S$ be the symmetric matrix with zero diagonal such that, for $i$ before $j$ on $L$,
+\[
+S_{(i,x),(j,y)}=\lambda_{ij}\bigl(2\ket{u_{iL}\!\cdot x-u_{jL}\!\cdot y=2}-1\bigr),
+\]
+and within a fibre $S_{(i,x),(i,y)}=d_{iL}$ for the unique line $L\ni i$ with $u_{iL}\cdot(x-y)=0$ ($x\ne y$). Then $S\one=0$ and $S^2=117I-J$: on the fibre constants $S$ acts as $-3\Lambda$, and on each nonconstant line space as $3K_L$. With vertex $(i,x)$ indexed $9i+3x_1+x_2$, $A=(J-I-S)/2$ is an $\srg(117,58,28,29)$ with trivial automorphism group.
 \end{proposition}
+\begin{proof}
+A nonzero difference $x-y$ is annihilated by exactly one of the four directions, so the within-fibre entry is well defined; the fibre blocks have zero row sums, and their two negative directions make every fibre a $3\times3$ rook graph $\srg(9,4,1,2)$. An off-diagonal block has row sums $\lambda_{ij}(2\cdot3-9)=-3\lambda_{ij}$. On the line space spanned by the characters $\delta_i\otimes\psi_{u_{iL}}$, $i\in L$, the expansion of the indicator as in Lemma~\ref{lem:square} gives diagonal $3d_{iL}$ and entries $6\lambda_{ij}\omega$ above the diagonal, that is $3K_L$, and $(3K_L)^2=117I$; the constants give $9\Lambda^2=117I-9J_{13}$. The graph and its automorphism group were checked by computer.
+\end{proof}
 
-We checked Proposition~\ref{prop:117} by computer (Section~\ref{sec:verify}); the per-line matrices are again $K_L$, and each fibre induces the $3\times3$ rook graph $\srg(9,4,1,2)$. Brouwer's table lists $(117,58,28,29)$ as known from an unpublished construction of J.~Y.~Z.~Ho; Proposition~\ref{prop:117} gives an explicit one. Over $K_5$ and $\mathrm{AG}(2,3)$ the same rule gives conference graphs on $45$ and $81$ vertices.
+Brouwer's table lists $(117,58,28,29)$ as known from an unpublished construction of J.~Y.~Z.~Ho; Proposition~\ref{prop:117} gives an explicit one, and we have not compared it with Ho's graph. With the bases of Proposition~\ref{prop:orders} the same rule gives an $\srg(45,22,10,11)$ over the pairs of $K_5$, and an $\srg(81,40,19,20)$ over $\mathrm{AG}(2,3)$ once the target $2$ is replaced by $a-b\pmod 3$ for positions $a<b$ on each line.
 
 \section{Verification}\label{sec:verify}
 
-The repository~\cite{repo} contains the original construction package unchanged in \texttt{construct/}, the graphs and conference matrices in \texttt{graphs/}, and our own scripts in \texttt{verify/}, run by \texttt{verify\_all.sh}. They were written from the text of this note and do not import the package code. They check that both graphs are strongly regular with parameters $(1053,526,262,263)$ and that both bordered matrices are symmetric conference matrices of order $1054$, in exact integer arithmetic; rebuild A and B from Construction~\ref{con:main} and compare them entry for entry with the stored graphs; check~\eqref{eq:sign},~\eqref{eq:forms}, the coverage and $K_L^2=13I$ for all thirteen lines; check five random choices of the bijections $t(i,\cdot)$; recompute the four-clique totals of descendants at twelve roots with a separate implementation and compare them with the package's lists, together with the symmetry $L(x,y)=L(y,x)$; compute $|\Aut|=1$ for both graphs with bliss~\cite{JK07}; and rebuild the graph of Proposition~\ref{prop:117} from its text, check it exactly and compute its automorphism group. The package's profile computation for Theorem~\ref{thm:count} was rerun and reproduced its recorded output exactly.
+The repository~\cite{repo} contains the original construction package unchanged in \texttt{construct/}, the graphs and conference matrices in \texttt{graphs/}, and the first author's scripts in \texttt{verify/}, run by \texttt{verify\_all.sh} (Python~3.12 with numpy~2.3 and python-igraph~1.0). They were written from the text of this note and do not import the package code. They check that both graphs are strongly regular with parameters $(1053,526,262,263)$ and that both bordered matrices are symmetric conference matrices of order $1054$, in exact integer arithmetic; rebuild $\exA$ and $\exB$ from Construction~\ref{con:main} and compare them entry for entry with the stored graphs; check~\eqref{eq:sign},~\eqref{eq:forms}, the coverage (with the transversal argument of Section~\ref{sec:construction}) and $K_L^2=13I$ for all thirteen lines; check five random choices of the bijections $t(i,\cdot)$ (seed $1053$); compute the facts (i)--(iii) of Section~\ref{sec:count} for all roots, with the witnesses stored in \texttt{verify/cert\_descendants.json}; recompute, with a separate implementation, the four-clique totals of $G_x(\pm C)$ at the border and at two random roots for each sign and input (seed $27$; twelve roots in all) and compare them with the package's lists, together with $L(x,y)=L(y,x)$ on one random pair per root; compute $|\Aut|=1$ for both graphs with bliss~\cite{JK07}; build the matrices of Proposition~\ref{prop:orders} and the graphs on $45$, $81$ and $117$ vertices, with the printed and the oriented shift; and rebuild the graph of Proposition~\ref{prop:117} from its text, check it exactly and compute its automorphism group. The package's profile computation (Remark~\ref{rem:profiles}) was rerun and reproduced its recorded output exactly.
+
+The second author audited this note blind, from the text and the data files only, with his own code (JavaScript) and without the first author's programs. He rebuilt $\exA$, $\exB$ and the graph of Proposition~\ref{prop:117} from the text and found zero differences from the stored files ($1{,}110{,}916$ entries for each bordered matrix); checked $S\one=0$ and $S^2=vI-J$ for all three directly; checked every $K_L$ and the image of every one of the $1053$ basis vectors of Lemma~\ref{lem:square} in exact arithmetic over $\mathbb Z[\omega]$; computed the certificate (i)--(iii) independently (the two certificates agree on every reported value); found the three-point obstruction of Remark~\ref{rem:triangle}; and checked the four graphs on $405$, $729$, $45$ and $81$ vertices of Proposition~\ref{prop:orders} and the remark after Proposition~\ref{prop:117}. [Second author: please edit this paragraph.]
+
+\section*{Contributions}
+The construction of Sections~\ref{sec:construction}--\ref{sec:count} and Section~\ref{sec:reach} are due to the first author; the fibred template that the construction instantiates is due to the second author (Section~\ref{sec:intro}). The second author audited the first version of this note, found the three-point obstruction and its repair (Remark~\ref{rem:triangle} and Proposition~\ref{prop:orders}), gave the certificate argument for Theorem~\ref{thm:count}, carried out the independent verification in the second paragraph of Section~\ref{sec:verify}, and contributed corrections throughout the text.
 
 \section*{Use of AI}
-The construction of Sections~\ref{sec:construction}--\ref{sec:count}, with both examples and the computation behind Theorem~\ref{thm:count}, was found by GPT~6.3 Astra (OpenAI). The independent audit and the checks of Section~\ref{sec:verify}, the analysis of Section~\ref{sec:reach} (including Propositions~\ref{prop:count} and~\ref{prop:117}), the figure and a first draft of this text were produced with Claude Opus~5.5 (Anthropic). [Authors' statement on verification and responsibility to be agreed.]
+The construction of Sections~\ref{sec:construction}--\ref{sec:count}, with both examples and the profile computation of Remark~\ref{rem:profiles}, was found by GPT~6.3 Astra (OpenAI). The first author's audit and checks (the first paragraph of Section~\ref{sec:verify}), the analysis of Section~\ref{sec:reach} (including Propositions~\ref{prop:count} and~\ref{prop:117}), the figure and a first draft of this text were produced with Claude Opus~5.5 (Anthropic). [Second author: the tools used for the audit and the second paragraph of Section~\ref{sec:verify}.] The AI systems are not authors; both authors are responsible for the whole text.
 
 \begin{thebibliography}{9}
 \bibitem{BrTab} A.~E.~Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, consulted on 23 and 27 December 2026.
