@@ -17,7 +17,7 @@
 \node[orange!85!black] at (-0.85,0.00) {$d=-$};
 \node[align=center] at (1.1,-0.95) {$\lambda_{7,4}\lambda_{7,11}\lambda_{4,11}=(+1)(+1)(-1)=-d_{2}$};
 \node[anchor=west,font=\bfseries] at (4.10,2.55) {(b)};
-\node[blue!70!black,anchor=south,align=center] at (5.90,1.81) {fibre $2$\\[-1pt]$d=+$, row $R_{3}$};
+\node[blue!70!black,anchor=south,align=center] at (5.90,1.81) {fiber $2$\\[-1pt]$d=+$, row $R_{3}$};
 \draw[gray!60,fill=white] (4.600,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (4.860,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (5.120,1.490) rectangle ++(0.260,0.260);
@@ -64,7 +64,7 @@
 \node[anchor=east,font=\scriptsize,gray!70!black] at (4.560,0.840) {$R_3$};
 \node[font=\ttfamily\small,green!40!black] (w0) at (5.250,0.290) {2002};
 \coordinate (c0) at (5.250,0.840);
-\node[orange!85!black,anchor=south,align=center] at (9.25,1.81) {fibre $7$\\[-1pt]$d=-$, row $R_{2}$};
+\node[orange!85!black,anchor=south,align=center] at (9.25,1.81) {fiber $7$\\[-1pt]$d=-$, row $R_{2}$};
 \draw[gray!60,fill=white] (7.950,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (8.210,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (8.470,1.490) rectangle ++(0.260,0.260);
@@ -107,7 +107,7 @@
 \draw[gray!60,fill=white] (10.290,0.710) rectangle ++(0.260,0.260);
 \node[font=\ttfamily\small,green!40!black] (w1) at (8.600,0.290) {1220};
 \coordinate (c1) at (8.600,1.100);
-\node[blue!70!black,anchor=south,align=center] at (12.60,1.81) {fibre $4$\\[-1pt]$d=+$, row $R_{2}$};
+\node[blue!70!black,anchor=south,align=center] at (12.60,1.81) {fiber $4$\\[-1pt]$d=+$, row $R_{2}$};
 \draw[gray!60,fill=white] (11.300,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (11.560,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (11.820,1.490) rectangle ++(0.260,0.260);
@@ -150,7 +150,7 @@
 \draw[gray!60,fill=white] (13.640,0.710) rectangle ++(0.260,0.260);
 \node[font=\ttfamily\small,green!40!black] (w2) at (11.950,0.290) {1220};
 \coordinate (c2) at (11.950,1.100);
-\node[orange!85!black,anchor=south,align=center] at (15.95,1.81) {fibre $11$\\[-1pt]$d=-$, row $R_{1}$};
+\node[orange!85!black,anchor=south,align=center] at (15.95,1.81) {fiber $11$\\[-1pt]$d=-$, row $R_{1}$};
 \draw[gray!60,fill=white] (14.650,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (14.910,1.490) rectangle ++(0.260,0.260);
 \draw[gray!60,fill=white] (15.170,1.490) rectangle ++(0.260,0.260);

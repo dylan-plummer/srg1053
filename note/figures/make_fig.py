@@ -1,5 +1,5 @@
 """Generate the TikZ files of Figure 1 from the construction data (verify/common1053.py).
-  fig_line.tikz : (a) one ordered line as a signed K4 with the sign identity, (b) one thread through its four fibres
+  fig_line.tikz : (a) one ordered line as a signed K4 with the sign identity, (b) one thread through its four fibers
                   with the actual direction words and the 4x4 matrix K_L
   fig_forms.tikz: (c) the ten signed forms R_0..R_3 as a 4 x 10 array; columns are M-orbits
 Run from this directory: python -B make_fig.py"""
@@ -43,7 +43,7 @@ A(r'\node[anchor=west,font=\bfseries] at (%.2f,2.55) {(b)};' % (x0 - 0.5))
 for a, i in enumerate(L):
     bx = x0 + a * gap
     d = sg(DSIGN[a])
-    A(r'\node[%s,anchor=south,align=center] at (%.2f,%.2f) {fibre $%d$\\[-1pt]$d=%s$, row $R_{%d}$};' % (POS[d], bx + 5 * cw, y0 + 0.06, i, d, ts[a]))
+    A(r'\node[%s,anchor=south,align=center] at (%.2f,%.2f) {fiber $%d$\\[-1pt]$d=%s$, row $R_{%d}$};' % (POS[d], bx + 5 * cw, y0 + 0.06, i, d, ts[a]))
     for t in range(4):
         y = y0 - (t + 1) * ch
         for h in range(10):
